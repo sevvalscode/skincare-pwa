@@ -223,9 +223,20 @@ export default function VideoHomeStory({
   const debugCurrentTimeRef = useRef<HTMLSpanElement | null>(null);
   const debugChapterRef = useRef<HTMLSpanElement | null>(null);
 
+  const [hasMounted, setHasMounted] = useState(false);
   const [activeScene, setActiveScene] = useState(0);
   const [isReducedMotion, setIsReducedMotion] = useState(false);
   const [hasVideoError, setHasVideoError] = useState(false);
+
+  useEffect(() => {
+    const mountFrame = window.requestAnimationFrame(() => {
+      setHasMounted(true);
+    });
+
+    return () => {
+      window.cancelAnimationFrame(mountFrame);
+    };
+  }, []);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -244,6 +255,10 @@ export default function VideoHomeStory({
   }, []);
 
   useEffect(() => {
+    if (!hasMounted) {
+      return;
+    }
+
     const section = sectionRef.current;
     const stage = stageRef.current;
     const video = videoRef.current;
@@ -400,7 +415,7 @@ export default function VideoHomeStory({
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
     };
-  }, []);
+  }, [hasMounted]);
 
   const scene = scenes[activeScene];
   const activeChapter = STORY_CHAPTERS[activeScene];
@@ -502,7 +517,7 @@ export default function VideoHomeStory({
                   </p>
                 </div>
               </div>
-            ) : (
+            ) : hasMounted ? (
               <video
                 ref={videoRef}
                 muted
@@ -522,6 +537,8 @@ export default function VideoHomeStory({
               >
                 <source src={videoPath} type="video/mp4" />
               </video>
+            ) : (
+              <div className="absolute inset-0" aria-hidden="true" />
             )}
           </div>
 
