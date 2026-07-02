@@ -578,7 +578,7 @@ export default function VideoHomeStory({
                   Log in
                 </Link>
                 <Link
-                  href="/login"
+                  href="/signup"
                   className="rounded-full bg-[#f2d8bd] px-4 py-2 text-sm font-semibold text-[#2a201c] shadow-lg shadow-black/15 transition hover:bg-[#ffe2c2] sm:px-5"
                 >
                   Start your profile
@@ -757,7 +757,7 @@ function EditorialHero({ scene }: { scene: StoryScene }) {
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <Link
-          href="/login"
+          href="/signup"
           className="rounded-full bg-[#f2d8bd] px-6 py-3 text-center font-semibold text-[#2a201c] shadow-xl shadow-black/20 transition hover:bg-[#ffe2c2]"
         >
           Build my profile
@@ -935,7 +935,7 @@ function FinalPanel({ scene }: { scene: StoryScene }) {
           {scene.description}
         </p>
         <Link
-          href="/login"
+          href="/signup"
           className="mt-8 inline-flex rounded-full bg-[#29221f] px-7 py-3 font-semibold text-white shadow-xl shadow-black/20 transition hover:bg-black"
         >
           Create my profile
